@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Prime Eletro — Orçamentos</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#172b4d;--muted:#62748a;--blue:#1769aa;--line:#dce4ed;--green:#16804a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:22px 18px 26px;border-radius:0 0 22px 22px}
+header h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#d8e8f5;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 12px 36px}
+nav{display:flex;gap:8px;overflow:auto;margin:0 0 14px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);padding:10px 13px;border-radius:12px;font-weight:650}
+nav button.active{background:var(--blue);border-color:var(--blue);color:white}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 3px 12px #102a4308}
+h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 8px}
+label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd6e2;border-radius:10px;background:white;color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.primary{background:var(--blue);color:#fff;border:0;border-radius:11px;padding:13px 15px;font-weight:700;width:100%;font:inherit}
+button.secondary{background:#eaf1f7;color:var(--ink);border:0;border-radius:10px;padding:11px;font-weight:650}
+button.danger{background:#fff0f0;color:#a12b2b;border:0;border-radius:10px;padding:9px 11px}
+.total{background:#edf7f1;border:1px solid #cbe8d6;border-radius:14px;padding:15px;margin:14px 0}
+.total small{color:#426a54}.total strong{display:block;color:var(--green);font-size:30px;margin-top:3px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #edf1f5;font-size:14px}
+.line:last-child{border:0}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.item strong{display:block}.item small{color:var(--muted)}
+.hidden{display:none!important}.actions{display:flex;gap:8px;margin-top:12px}.actions>*{flex:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><h1>⚡ PRIME ELETRO</h1><p>Assistência técnica • Lavadoras e secadoras de roupa</p></header>
+<main>
+<nav>
+<button class="active" data-tab="orc">Orçamento</button>
+<button data-tab="serv">Serviços</button>
+<button data-tab="hist">Histórico</button>
+</nav>
+<section id="orc">
+<div class="card">
+<h2>Novo orçamento</h2>
+<label>Cliente</label><input id="cliente" placeholder="Nome do cliente">
+<label>Tipo de aparelho</label><select id="aparelho"><option value="Máquina de lavar">Máquina de lavar</option><option value="Secadora de roupa">Secadora de roupa</option><option value="Outro aparelho">Outro aparelho</option></select>
+<div class="grid">
+<div><label>Marca</label><input id="marca" placeholder="Ex.: Brastemp"></div>
+<div><label>Modelo</label><input id="modelo" placeholder="Ex.: BWK11"></div>
+</div>
+<label>Serviço</label><select id="servico"></select>
+<div class="grid">
+<div><label>Peça (R$)</label><input id="peca" type="number" min="0" step=".01" value="0"></div>
+<div><label>Mão de obra (R$)</label><input id="mao" type="number" min="0" step=".01"></div>
+<div><label>Deslocamento (R$)</label><input id="desloc" type="number" min="0" step=".01" value="0"></div>
+<div><label>Outras despesas (R$)</label><input id="extra" type="number" min="0" step=".01" value="0"></div>
+<div><label>Visita técnica (R$)</label><input id="visita" type="number" min="0" step=".01" value="0"></div>
+<div><label>Desconto (R$)</label><input id="desconto" type="number" min="0" step=".01" value="0"></div>
+</div>
+<label>Descrição detalhada do serviço realizado</label><textarea id="descricao" rows="4" placeholder="Ex.: Serviço de revisão completa com troca da bomba de água."></textarea>
+<label>Observações</label><textarea id="obs" rows="2" placeholder="Garantia combinada, detalhes adicionais..."></textarea>
+<div class="total"><small>TOTAL A COBRAR</small><strong id="total">R$ 120,00</strong><div class="muted" id="resumo">Peças + mão de obra + despesas</div></div>
+<div class="actions"><button class="primary" id="salvar">Salvar orçamento</button><button class="secondary" id="whats">WhatsApp</button></div>
+<p class="muted">Os valores de mão de obra são sugestões iniciais e podem ser editados em cada orçamento.</p>
+</div>
+</section>
+<section id="serv" class="hidden">
+<div class="card"><h2>Tabela de mão de obra</h2><p class="muted">Referências iniciais. Edite os valores para refletir sua região e seu jeito de trabalhar.</p><div id="listaServ"></div>
+<h3 style="margin-top:18px">Adicionar serviço</h3>
+<label>Nome do serviço</label><input id="novoNome" placeholder="Ex.: Troca de eletrobomba">
+<label>Mão de obra sugerida (R$)</label><input id="novoValor" type="number" min="0" step=".01" placeholder="120">
+<button class="primary" id="adicionar" style="margin-top:10px">Adicionar à tabela</button></div>
+</section>
+<section id="hist" class="hidden">
+<div class="card"><div class="row"><h2>Histórico de orçamentos</h2><button class="danger" id="limpar">Apagar tudo</button></div><div id="listaHist"></div></div>
+</section>
+<footer>Seus dados ficam salvos neste navegador neste aparelho.</footer>
+</main>
+<script>
+// Ativa a correção ortográfica e o autocorretor do teclado em português.
+document.querySelectorAll('input:not([type]), input[type="text"], textarea').forEach(el=>{
+  el.setAttribute('spellcheck','true');
+  el.setAttribute('autocorrect','on');
+  el.setAttribute('autocapitalize','sentences');
+  el.setAttribute('lang','pt-BR');
+});
+const defaults=[
+["Visita / diagnóstico",80],["Troca de bomba de drenagem",120],["Troca de válvula de entrada",100],
+["Troca de pressostato",100],["Troca de mangueira",70],["Troca de correia",90],
+["Troca de capacitor",80],["Troca de atuador de freio",150],["Troca de embreagem",180],
+["Troca de tirantes",130],["Troca de retentor",180],["Troca de rolamentos",300],
+["Troca de eixo",250],["Troca de câmbio",180],["Troca de motor",150],
+["Troca de placa eletrônica",100],["Reparo de placa eletrônica",200],["Troca de chicote elétrico",120],
+["Troca de trava da tampa",120],["Limpeza interna completa",180],["Revisão geral",120],
+["Troca de amortecedores",180],["Troca de conjunto mecânico",450],["Outro serviço",0]
+];
+const $=id=>document.getElementById(id), brl=n=>(Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let services=JSON.parse(localStorage.getItem("ma_services")||"null")||defaults.map(([name,labor])=>({name,labor}));
+let history=JSON.parse(localStorage.getItem("ma_history")||"[]");
+function saveData(){localStorage.setItem("ma_services",JSON.stringify(services));localStorage.setItem("ma_history",JSON.stringify(history))}
+function renderServices(){
+ $("servico").innerHTML=services.map((s,i)=>`<option value="${i}">${s.name}</option>`).join("");
+ $("listaServ").innerHTML=services.map((s,i)=>`<div class="item"><div class="row"><div><strong>${s.name}</strong><small>Mão de obra sugerida</small></div><div style="text-align:right"><strong>${brl(s.labor)}</strong><button class="secondary" data-edit="${i}">Editar</button></div></div></div>`).join("");
+ $("listaServ").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{let i=+b.dataset.edit;let v=prompt("Novo valor de mão de obra para "+services[i].name,services[i].labor);if(v!==null&&!isNaN(Number(v))){services[i].labor=Math.max(0,Number(v));saveData();renderServices()}});
+}
+function n(id){return Math.max(0,Number($(id).value)||0)}
+function calc(){let t=n("peca")+n("mao")+n("desloc")+n("extra")+n("visita")-n("desconto");t=Math.max(0,t);$("total").textContent=brl(t);$("resumo").textContent=`Peça ${brl(n("peca"))} • Mão de obra ${brl(n("mao"))} • Despesas ${brl(n("desloc")+n("extra")+n("visita"))} • Desconto ${brl(n("desconto"))}`;return t}
+function selected(){return services[Number($("servico").value)]||services[0]}
+function quote(){return {id:Date.now(),date:new Date().toLocaleString("pt-BR"),client:$("cliente").value,appliance:$("aparelho").value,brand:$("marca").value,model:$("modelo").value,service:selected()?.name||"Serviço",part:n("peca"),labor:n("mao"),travel:n("desloc"),extra:n("extra"),visit:n("visita"),discount:n("desconto"),total:calc(),details:$("descricao").value,notes:$("obs").value}}
+function message(q){return `Olá, ${q.client?.trim()||"tudo bem"}! Segue o orçamento do serviço:\n\nServiço realizado: ${q.details||q.service}${q.brand||q.model?`\nAparelho: ${q.appliance||"Máquina de lavar"} ${[q.brand,q.model].filter(Boolean).join(" ")}`:""}${q.notes?`\n\nObservações: ${q.notes}`:""}\n\nPeças e mão de obra inclusas.\n\n*Valor total: ${brl(q.total)}*\n\nAguardamos sua aprovação. Obrigado pela preferência!`}
+function renderHistory(){$("listaHist").innerHTML=history.length?history.slice().reverse().map(q=>`<div class="item"><div class="row"><div><strong>${q.client||"Cliente sem nome"}</strong><small>${q.date} • ${q.appliance||"Máquina de lavar"} • ${q.brand||""} ${q.model||""}</small></div><strong>${brl(q.total)}</strong></div><p class="muted">${q.service}</p><div class="actions"><button class="secondary" data-send="${q.id}">Enviar WhatsApp</button><button class="danger" data-del="${q.id}">Excluir</button></div></div>`).join(""):'<p class="muted">Nenhum orçamento salvo ainda.</p>';
+$("listaHist").querySelectorAll("[data-send]").forEach(b=>b.onclick=()=>{let q=history.find(x=>x.id==b.dataset.send);window.open("https://wa.me/?text="+encodeURIComponent(message(q)),"_blank")});
+$("listaHist").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{history=history.filter(x=>x.id!=b.dataset.del);saveData();renderHistory()})}
+$("servico").addEventListener("change",()=>{$("mao").value=selected()?.labor??0;calc()});
+["peca","mao","desloc","extra","visita","desconto"].forEach(id=>$(id).addEventListener("input",calc));
+$("salvar").onclick=()=>{let q=quote();history.push(q);saveData();renderHistory();alert("Orçamento salvo no histórico.")};
+$("whats").onclick=()=>{let q=quote();window.open("https://wa.me/?text="+encodeURIComponent(message(q)),"_blank")};
+$("adicionar").onclick=()=>{let name=$("novoNome").value.trim(),labor=Number($("novoValor").value);if(!name||!Number.isFinite(labor)||labor<0){alert("Informe o nome e um valor válido.");return}services.push({name,labor});$("novoNome").value="";$("novoValor").value="";saveData();renderServices()};
+$("limpar").onclick=()=>{if(confirm("Apagar todos os orçamentos salvos neste aparelho?")){history=[];saveData();renderHistory()}};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["orc","serv","hist"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="hist")renderHistory()});
+renderServices();$("mao").value=selected()?.labor??120;calc();renderHistory();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
